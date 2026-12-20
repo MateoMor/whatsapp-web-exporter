@@ -3,6 +3,12 @@
 // @namespace    whatsapp-web-exporter
 // @version      0.3.0
 // @description  Backs up WhatsApp Web chats as JSON plus media, one ZIP per chat. Read-only, incremental.
+// @author       MateoMor
+// @license      MIT
+// @homepageURL  https://github.com/MateoMor/whatsapp-web-exporter
+// @supportURL   https://github.com/MateoMor/whatsapp-web-exporter/issues
+// @updateURL    https://raw.githubusercontent.com/MateoMor/whatsapp-web-exporter/master/src/backup.user.js
+// @downloadURL  https://raw.githubusercontent.com/MateoMor/whatsapp-web-exporter/master/src/backup.user.js
 // @match        https://web.whatsapp.com/*
 // @require      https://cdn.jsdelivr.net/npm/@wppconnect/wa-js@4.8.6/dist/wppconnect-wa.js
 // @require      https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js

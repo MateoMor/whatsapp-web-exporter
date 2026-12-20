@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  Preview of the backup panel with made-up chats, no WhatsApp account needed.
+  Serve the repo (python3 -m http.server 8765) and open http://127.0.0.1:8765/docs/demo.html
+  Add ?running to show a backup in progress.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WhatsApp Web Backup: panel demo</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body { background: #0b141a; font-family: system-ui, sans-serif; }
+    body:not(.dark) { background: #f0f2f5; }
+  </style>
+</head>
+<body class="dark">
+  <script>
+    // A stand-in for WA-JS with made-up chats, enough for the panel to render.
+    const names = [
+      ['Family', true], ['Ana García', false], ['Work team', true], ['Carlos', false], ['Football Sundays', true],
+      ['Laura', false], ['Book club', true], ['Mom', false], ['University project', true], ['Diego', false],
+      ['Neighbours', true], ['Sofía', false], ['Trip to the coast 2026', true], ['Andrés', false], ['Dad', false],
+    ];
+    const now = Math.floor(Date.now() / 1000);
+    const chats = names.map(([name, isGroup], i) => ({
+      id: { _serialized: `${1000 + i}@${isGroup ? 'g.us' : 'c.us'}`, server: isGroup ? 'g.us' : 'c.us', user: String(1000 + i) },
+      formattedTitle: name, isGroup, t: now - i * 3600,
+    }));
+    const firstT = Math.floor(Date.parse('2026-08-04') / 1000);
+    localStorage.setItem('wa-backup:state:v1', JSON.stringify({ chats: {
+      '1000@g.us': { lastMsgId: 'x', lastT: now, firstT, savedAt: '2026-12-20T10:00:00Z' },
+      '1007@c.us': { lastMsgId: 'x', lastT: now, firstT, savedAt: '2026-12-20T10:00:00Z' },
+    } }));
+    window.WPP = {
+      version: 'demo',
+      loader: { onReady: (fn) => setTimeout(fn, 0) },
+      conn: { getStreamData: () => ({ mode: 'MAIN', info: 'NORMAL' }), isMainReady: () => true },
+      chat: { list: async () => chats },
+      whatsapp: { ContactStore: { get: () => null } },
+    };
+    window.JSZip = function JSZip() {};
+  </script>
+  <script src="../src/backup.user.js"></script>
+  <script>
+    // Open the panel, tick a few chats and, with ?running, show a run in progress.
+    setTimeout(async () => {
+      document.getElementById('wab-btn').click();
+      await new Promise((r) => setTimeout(r, 300));
+      const boxes = [...document.querySelectorAll('#wab-list input[type=checkbox]')];
+      [0, 2, 4, 7].forEach((i) => { boxes[i].checked = true; });
+      boxes[0].dispatchEvent(new Event('change', { bubbles: true }));
+      if (location.search.includes('running')) {
+        document.getElementById('wab-status').textContent =
+          'Chat 3 of 4: Football Sundays\nMedia 23/57\nSo far: 1,284 messages, 96 media, 2 chats saved, 0 unchanged · 6 min';
+        const [all, selected, stop] = document.querySelectorAll('#wab-panel .row button');
+        all.disabled = selected.disabled = true;
+        stop.disabled = false;
+      }
+    }, 100);
+  </script>
+</body>
+</html>

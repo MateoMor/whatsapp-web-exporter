@@ -1,0 +1,46 @@
+name: Bug report
+description: The script broke, or a backup is wrong or incomplete.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! WhatsApp Web updates often break scripts like this one, so version details help a lot.
+        **Never paste message content, phone numbers or chat names.**
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: script-version
+    attributes:
+      label: Script version
+      description: Shown in Tampermonkey's dashboard, e.g. 0.3.0
+    validations:
+      required: true
+  - type: input
+    id: wa-version
+    attributes:
+      label: WhatsApp Web version
+      description: "In WhatsApp Web: Settings > Help, e.g. 2.3000.1031980585"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and userscript manager
+      placeholder: Chrome 143, Tampermonkey 5.4
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Panel status text
+      description: Copy the text at the bottom of the backup panel (remove chat names).
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Lines starting with `[wa-backup]` or red errors from the browser console (F12). Remove chat names and numbers.
+      render: text
